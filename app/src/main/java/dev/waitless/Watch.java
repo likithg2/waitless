@@ -6,8 +6,11 @@ import android.os.Bundle;
 import android.service.notification.*;
 
 public class Watch extends NotificationListenerService {
-    static boolean connected;
-    @Override public void onListenerConnected() { connected = true; }
+    static volatile boolean connected;
+    @Override public void onListenerConnected() {
+        connected = true;
+        Deadline.prefs(this).edit().putLong("connection",System.currentTimeMillis()).apply();
+    }
     @Override public void onListenerDisconnected() {
         connected = false;
         if (Deadline.prefs(this).contains("end"))

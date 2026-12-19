@@ -4,10 +4,10 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId 'dev.waitless'
-        minSdk 26
+        minSdk 27
         testInstrumentationRunner 'dev.waitless.DeviceTest'
         targetSdk 35
-        versionCode 3
-        versionName '0.2.0'
+        versionCode 4
+        versionName '0.2.1'
     }
 }

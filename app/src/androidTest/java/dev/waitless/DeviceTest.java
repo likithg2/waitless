@@ -17,7 +17,14 @@ public class DeviceTest extends Instrumentation {
             Activity screen = startActivitySync(open);
             waitForIdleSync();
             SharedPreferences p = Deadline.prefs(c);
-            for(int i=0;i<50&&!Watch.connected;i++) SystemClock.sleep(100);
+            try (ParcelFileDescriptor pipe=getUiAutomation().executeShellCommand(
+                    "cmd notification allow_listener dev.waitless/dev.waitless.Watch");
+                 java.io.InputStream input=new ParcelFileDescriptor.AutoCloseInputStream(pipe)) {
+                byte[] buffer = new byte[1024];
+                while(input.read(buffer)>0) { /* drain command output */ }
+            }
+            Watch.requestRebind(new ComponentName(c,Watch.class));
+            for(int i=0;i<200&&!Watch.connected;i++) SystemClock.sleep(100);
             if (!Watch.connected) throw new AssertionError("No listener");
             p.edit().clear().putString("app",c.getPackageName()).putString("phrase","order|ready|!not")
                 .putString("fallback","Check desk").putLong("end",System.currentTimeMillis()+60000).commit();

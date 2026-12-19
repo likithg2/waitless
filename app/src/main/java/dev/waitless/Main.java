@@ -46,6 +46,10 @@ public class Main extends Activity {
     @Override protected void onResume() {
         super.onResume();
         p.registerOnSharedPreferenceChangeListener(observer);
+        ComponentName listener = new ComponentName(this,Watch.class);
+        if (!Watch.connected && getSystemService(NotificationManager.class).isNotificationListenerAccessGranted(listener)) {
+            Watch.requestRebind(listener);
+        }
         Deadline.expire(this);
         refresh();
     }

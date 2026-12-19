@@ -31,6 +31,5 @@ jobs:
           script: |
             adb install -g app/build/outputs/apk/debug/app-debug.apk
             adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb shell cmd notification allow_listener dev.waitless/dev.waitless.Watch
             adb shell am instrument -w dev.waitless.test/dev.waitless.DeviceTest | tee device.log
             grep DEVICE_PASS device.log
