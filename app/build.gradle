@@ -5,6 +5,7 @@ android {
     defaultConfig {
         applicationId 'dev.waitless'
         minSdk 26
+        testInstrumentationRunner 'dev.waitless.DeviceTest'
         targetSdk 35
         versionCode 3
         versionName '0.2.0'
