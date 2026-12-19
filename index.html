@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Waitless · Focus timers</title><link rel="stylesheet" href="style.css">
+<header><b>◷  WAITLESS</b><a href="https://github.com/likithg2/waitless/releases/download/v0.2.0/Waitless-debug.apk">Get Android preview ↗</a></header>
+<h1>Give waiting a deadline.</h1>
+<p>Set a fallback for a reply, delivery or meeting. Leave this page open for reminders. Background tabs may run late.</p>
+<main><form id="timer"><h2>New wait</h2>
+<label>What are you waiting for?<input name="subject" required maxlength="80" placeholder="Meeting link" pattern=".*\S.*"></label>
+<label>Minutes<input type="number" name="minutes" min="1" max="10080" required value="30"></label>
+<label>If time runs out<input name="next" maxlength="120" required placeholder="Call the organizer" pattern=".*\S.*"></label>
+<button>Start timer</button><output id="error" role="alert"></output></form>
+<section><h2>My waits</h2><div id="timers"></div><button class="alt" id="notify">Enable browser alerts</button><p id="permission" role="status"></p></section>
+</main>
+<section><h2>Test a message</h2><p>The web app checks only pasted text. The Android preview can monitor notification previews with your permission.</p>
+<label>Required terms separated by | and exclusions starting with !<input id="rule" value="order | ready | !not"></label>
+<label>Message preview<textarea id="sample" rows="2" placeholder="Your order is ready"></textarea></label>
+<output id="match" aria-live="polite"></output></section>
+<footer>Timers stay in this browser. Pasted messages are never saved by the app. <a href="https://github.com/likithg2/waitless#readme">Android setup and privacy</a></footer>
+<script src="match.js"></script><script src="app.js"></script></html>
