@@ -80,7 +80,15 @@ public class Main extends Activity {
         label("New wait",24);
         EditText app = field("Android package",p.getString("app","com.whatsapp"));
         EditText sender = field("Exact notification title (optional)",p.getString("sender",""));
+        label("Use | between required phrases. Prefix exclusions with ! e.g. order | ready | !not. Empty matches Meet links.",15);
         EditText phrase = field("Phrase (blank for Google Meet link)",p.getString("phrase",""));
+        EditText sample = field("Optional sample message to test","");
+        sample.setSaveEnabled(false);
+        button("Test message locally",v -> {
+            Signal.Result r = Signal.check(0,1,"test","",phrase.getText().toString().trim(),
+                "test","",sample.getText().toString());
+            Toast.makeText(this,r==Signal.Result.CANDIDATE?"Candidate found":"No match",Toast.LENGTH_LONG).show();
+        });
         label("Minutes until fallback",15);
         EditText minutes = field("1 to 1440","30");
         minutes.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
@@ -93,6 +101,11 @@ public class Main extends Activity {
             }
             if (!Watch.connected || !getSystemService(NotificationManager.class).areNotificationsEnabled()) {
                 status.setText("Enable notification access and alerts first."); return;
+            }
+            String rule = phrase.getText().toString().trim();
+            if (!rule.isEmpty() && !Signal.matches(rule,rule.replaceAll("![^|]*",""))) {
+                phrase.setError("Add a required phrase and check separators and exclusions.");
+                return;
             }
             int m;
             try { m = Integer.parseInt(minutes.getText().toString()); }

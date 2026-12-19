@@ -13,7 +13,12 @@ public class SignalTest {
         check("chat","other",url,"",WAIT);
         if (Signal.check(10,10,"chat","","","chat","Sam",url)!=EXPIRED)
             throw new AssertionError("Deadline wins");
-        System.out.println("8 checks passed");
+        check("chat","Sam","Your order is ready","order | ready | !not",CANDIDATE);
+        check("chat","Sam","Order not ready","order | ready | !not",WAIT);
+        check("chat","Sam","Order packed","order | ready",WAIT);
+        check("chat","Sam","Order packed","!ready",WAIT);
+        check("chat","Sam","Order packed","order | ",WAIT);
+        System.out.println("13 checks passed");
     }
     static void check(String app,String title,String text,String phrase,Signal.Result expected) {
         if (Signal.check(1,10,"chat","Sam",phrase,app,title,text)!=expected)

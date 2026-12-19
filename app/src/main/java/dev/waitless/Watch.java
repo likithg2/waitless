@@ -21,7 +21,9 @@ public class Watch extends NotificationListenerService {
             !item.getPackageName().equals(p.getString("app",""))) return;
         Bundle extras = item.getNotification().extras;
         if (extras==null) return;
-        String body = extras.getCharSequence(Notification.EXTRA_TEXT,"").toString();
+        CharSequence preview = extras.getCharSequence(Notification.EXTRA_BIG_TEXT);
+        if (preview == null) preview = extras.getCharSequence(Notification.EXTRA_TEXT,"");
+        String body = preview.toString();
         String title = extras.getCharSequence(Notification.EXTRA_TITLE,"").toString();
         Signal.Result result = Signal.check(System.currentTimeMillis(),end,p.getString("app",""),
             p.getString("sender",""),p.getString("phrase",""),item.getPackageName(),title,body);
