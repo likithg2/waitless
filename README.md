@@ -23,3 +23,7 @@ Run from the root with a JDK.
     java -cp build/classes dev.waitless.SignalTest
 
 Device acceptance plan in EVIDENCE.md.
+
+## Live deployment
+
+[Open waitless](https://likithg2.github.io/waitless/) · The web companion has multiple timers and a manual matcher. Keep the page open. Android supports one active notification watch. Separate required phrases with | and prefix rejected terms with !. An empty rule looks for Meet links. After first load the app shell is cached. Close existing tabs and reopen online for updates. Use node publish.mjs to generate site/.
