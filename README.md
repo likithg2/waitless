@@ -4,7 +4,7 @@ One temporary Android watch for a specific signal. Use a Google Meet link or a l
 
 ## Run
 
-Download Waitless-debug from a green [Android run](https://github.com/likithg2/waitless/actions), unzip and install app-debug.apk on a test device (Android 8+). Each hosted debug build may have a different signing key. Alternatively install Android SDK platform 35, build tools 35.0.0, JDK 17 and Gradle 8.11.1, then run gradle :app:assembleDebug and install app/build/outputs/apk/debug/app-debug.apk.
+Download Waitless-debug from a green [Android run](https://github.com/likithg2/waitless/actions), unzip and install app-debug.apk on a test device (Android 8.1+). Each hosted debug build may have a different signing key. Alternatively install Android SDK platform 35, build tools 35.0.0, JDK 17 and Gradle 8.11.1, then run gradle :app:assembleDebug and install app/build/outputs/apk/debug/app-debug.apk.
 
 1. Review notification access in Android settings. This permission can expose unrelated private notifications to the service. Grant it only if comfortable. Return to Waitless.
 2. Use com.whatsapp or enter another package name. Enter the exact notification title to restrict the sender. Blank accepts any title. Leave phrase empty for Meet links. Set a fallback and duration.
@@ -22,7 +22,7 @@ Run from the root with a JDK.
     javac -d build/classes app/src/main/java/dev/waitless/Signal.java checks/SignalTest.java
     java -cp build/classes dev.waitless.SignalTest
 
-Device acceptance plan in EVIDENCE.md.
+[Download the emulator-tested preview](https://github.com/likithg2/waitless/releases/download/v0.2.1/Waitless-debug.apk). Use EVIDENCE.md for test coverage.
 
 ## Live deployment
 
