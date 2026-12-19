@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.9.2' }
+android {
+    namespace 'dev.waitless'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.waitless'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
